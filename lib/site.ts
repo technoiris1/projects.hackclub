@@ -1,5 +1,6 @@
 export const SITE_NAME = "projects.hackclub";
 export const INSTAGRAM_URL = "https://www.instagram.com/projects.hackclub/";
+export const YOUTUBE_URL = "https://www.youtube.com/@projects.hackclub";
 export const FOOTER_TEXT =
   "Every project here was built by a teenager in Hack Club. Videos are made with AI assistance; the projects are entirely theirs.";
 

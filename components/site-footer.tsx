@@ -1,12 +1,12 @@
 import Image from "next/image";
 import stamp from "@/public/stamp.png";
-import { FOOTER_TEXT, INSTAGRAM_URL } from "@/lib/site";
+import { FOOTER_TEXT, INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/site";
 
 const LINKS = [
   { label: "Hack Club", href: "https://hackclub.com/" },
   { label: "Slack", href: "https://hackclub.com/slack/" },
   { label: "Instagram", href: INSTAGRAM_URL },
-  { label: "YouTube", href: "https://www.youtube.com/@HackClubHQ" },
+  { label: "YouTube", href: YOUTUBE_URL },
   { label: "Privacy", href: "https://hackclub.com/privacy-and-terms" },
 ];
 
