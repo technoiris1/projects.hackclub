@@ -25,7 +25,12 @@ export async function processCover(input: { base64: string; type: string }): Pro
     throw bad("The image could not be read");
   }
   if (format !== FORMATS[input.type]) throw bad(`The image data is not ${input.type}`);
+  return encodeCover(raw);
+}
 
+// Resizes any image sharp can read to a 720 px wide JPEG of at most 300 KB.
+export async function encodeCover(raw: Buffer): Promise<{ image: Buffer; etag: string }> {
+  const { default: sharp } = await import("sharp");
   try {
     for (const quality of [82, 74, 66, 58, 50, 40, 30]) {
       const image = await sharp(raw)

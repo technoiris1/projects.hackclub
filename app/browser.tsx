@@ -122,16 +122,7 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
           {visible.map((c) => (
             <li key={c.slug}>
               <Link href={`/${c.slug}`} className="card">
-                {c.cover ? (
-                  <div className="card-cover">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- covers are already resized by the API */}
-                    <img src={c.cover} alt="" width={720} height={900} loading="lazy" decoding="async" />
-                  </div>
-                ) : (
-                  <div className="card-cover card-cover-fallback" aria-hidden="true">
-                    <span>{[...c.title][0]}</span>
-                  </div>
-                )}
+                <Cover src={c.cover} title={c.title} />
                 <div className="card-text">
                   {cardCategory(c) && <span className="card-tag">{cardCategory(c)}</span>}
                   <h2>{c.title}</h2>
@@ -148,5 +139,30 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
         </>
       )}
     </>
+  );
+}
+
+// The cover image, or the title's first letter on a block of colour when there is no image
+// or it fails to load. An error before hydration is caught by checking the image on mount.
+function Cover({ src, title }: { src: string | null; title: string }) {
+  const [failed, setFailed] = useState(false);
+  const img = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const el = img.current;
+    if (el?.complete && el.naturalWidth === 0) setFailed(true);
+  }, [src]);
+
+  if (!src || failed) {
+    return (
+      <div className="card-cover card-cover-fallback" aria-hidden="true">
+        <span>{[...title][0]}</span>
+      </div>
+    );
+  }
+  return (
+    <div className="card-cover">
+      {/* eslint-disable-next-line @next/next/no-img-element -- covers are already resized by the server */}
+      <img ref={img} src={src} alt="" width={720} height={900} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+    </div>
   );
 }

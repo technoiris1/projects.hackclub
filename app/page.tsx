@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { after } from "next/server";
 import Image from "next/image";
 import stamp from "@/public/stamp.png";
-import { getPublishedProjects, getSearchIndex } from "@/lib/data";
+import { fetchReelCoverEtags, getPublishedProjects, getSearchIndex } from "@/lib/data";
+import { refreshReelCovers } from "@/lib/reel-covers";
 import { matchesSearch, normalizeFilters, searchWords, type Card } from "@/lib/search";
 import { coverPath, INSTAGRAM_URL, SITE_NAME, siteUrl } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -32,7 +34,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   let failed = false;
   let initialMatches: string[] | null = null;
   try {
-    const projects = await getPublishedProjects();
+    const [projects, reelEtags] = await Promise.all([getPublishedProjects(), fetchReelCoverEtags()]);
     cards = projects.map((p) => ({
       slug: p.slug,
       title: p.title,
@@ -40,7 +42,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       maker: p.maker,
       program: p.program,
       tags: p.tags,
-      cover: p.cover_etag ? coverPath(p.slug, p.cover_etag) : null,
+      // an uploaded cover first, then the reel's thumbnail; with neither the card shows its letter
+      cover: p.cover_etag ? coverPath(p.slug, p.cover_etag) : reelEtags.has(p.slug) ? coverPath(p.slug, reelEtags.get(p.slug)) : null,
     }));
     // A linked search (?q=) is answered on the server, body text included, so the
     // first paint is already right; the browser takes over from there.
@@ -49,6 +52,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       const index = await getSearchIndex();
       initialMatches = cards.filter((c) => matchesSearch(c, index[c.slug], words)).map((c) => c.slug);
     }
+    // After the page is sent: fetch any reel thumbnails that are missing.
+    after(() => refreshReelCovers().catch((e) => console.error("Reel covers:", e instanceof Error ? e.message : "error")));
   } catch (e) {
     failed = true;
     console.error("Home: could not load projects:", e instanceof Error ? e.message : "error");

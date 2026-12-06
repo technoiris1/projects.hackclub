@@ -4,7 +4,7 @@ import { createKey } from "@/lib/keys";
 import type { Scope } from "@/lib/schema";
 
 export async function resetDb(): Promise<void> {
-  await getSql().unsafe("truncate rate_limits, covers, project_revisions, projects, api_keys cascade");
+  await getSql().unsafe("truncate rate_limits, covers, reel_covers, project_revisions, projects, api_keys cascade");
 }
 
 let n = 0;

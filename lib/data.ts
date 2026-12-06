@@ -1,8 +1,8 @@
 // The read path. Pages read through the cached functions; every write clears their tags.
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, isNotNull } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { getDb } from "./db";
-import { covers, projectRevisions, projects } from "./db/schema";
+import { covers, projectRevisions, projects, reelCovers } from "./db/schema";
 import { markdownToText, renderMarkdown } from "./markdown";
 import { serializeProject, type Project } from "./projects";
 import { SLUG_RE, type Status } from "./schema";
@@ -50,14 +50,35 @@ export async function fetchSearchIndex(): Promise<Record<string, string>> {
   return Object.fromEntries(rows.map((r) => [r.slug, markdownToText(r.body)]));
 }
 
+// The uploaded cover if there is one, else the reel thumbnail.
 export async function fetchCover(slug: string): Promise<{ image: Buffer; etag: string } | null> {
   if (!SLUG_RE.test(slug)) return null;
-  const rows = await getDb()
+  const db = getDb();
+  const published = and(eq(projects.slug, slug), eq(projects.status, "published"));
+  const uploaded = await db
     .select({ image: covers.image, etag: covers.etag })
     .from(covers)
     .innerJoin(projects, eq(projects.id, covers.project_id))
-    .where(and(eq(projects.slug, slug), eq(projects.status, "published")));
-  return rows[0] ?? null;
+    .where(published);
+  if (uploaded[0]) return uploaded[0];
+  const reel = await db
+    .select({ image: reelCovers.image, etag: reelCovers.etag })
+    .from(reelCovers)
+    .innerJoin(projects, eq(projects.id, reelCovers.project_id))
+    .where(published);
+  const r = reel[0];
+  return r?.image && r.etag ? { image: r.image, etag: r.etag } : null;
+}
+
+// slug -> etag of the stored reel thumbnail. Not cached: thumbnails arrive in the background,
+// after the write that cleared the page cache, and this is one small query.
+export async function fetchReelCoverEtags(): Promise<Map<string, string>> {
+  const rows = await getDb()
+    .select({ slug: projects.slug, etag: reelCovers.etag })
+    .from(reelCovers)
+    .innerJoin(projects, eq(projects.id, reelCovers.project_id))
+    .where(and(eq(projects.status, "published"), isNotNull(reelCovers.etag)));
+  return new Map(rows.map((r) => [r.slug, r.etag!]));
 }
 
 // Everything, for an off-site copy.

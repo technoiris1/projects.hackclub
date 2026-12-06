@@ -53,6 +53,19 @@ export const covers = pgTable("covers", {
   updated_at: ts("updated_at").notNull().defaultNow(),
 });
 
+// The first reel's thumbnail, downloaded from Instagram and kept here because Instagram's
+// image links expire. Derived data: not in revisions or exports, refetched when the reel changes.
+// A failed download is kept as a row with no image, so it is retried later rather than on every view.
+export const reelCovers = pgTable("reel_covers", {
+  project_id: uuid("project_id")
+    .primaryKey()
+    .references(() => projects.id, { onDelete: "cascade" }),
+  reel_url: text("reel_url").notNull(),
+  image: bytea("image"),
+  etag: text("etag"),
+  checked_at: ts("checked_at").notNull().defaultNow(),
+});
+
 export const projectRevisions = pgTable(
   "project_revisions",
   {
