@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.build/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# secrets and local config: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+export*.json
