@@ -3,7 +3,7 @@ import { getCta } from "@/lib/ctas";
 import { compactNumber, relativeTime, type RepoInfo } from "@/lib/github";
 import { parseReel, parseRepo } from "@/lib/schema";
 import { isCategory } from "@/lib/search";
-import { CtaPhotos } from "./cta-photos";
+import { CtaFan } from "./cta-fan";
 import { SiteHeader } from "./site-header";
 
 export type ViewProject = {
@@ -126,20 +126,24 @@ export function ProjectView({ project: p, repoInfo }: { project: ViewProject; re
         </div>
       </main>
       <section className="cta">
-        <a className="cta-flag" href="https://hackclub.com/" target="_blank" rel="noopener" aria-label="Hack Club">
-          {/* eslint-disable-next-line @next/next/no-img-element -- a small static svg */}
-          <img src="/cta/hack-club-flag.svg" alt="" width={280} height={158} />
-        </a>
-        <CtaPhotos />
         <div className="cta-inner">
-          <div className="cta-text">
-            <h2>{cta.title}</h2>
-            <p>{cta.body}</p>
-            <a className="pill pill-red" href={cta.href} target="_blank" rel="noopener">
-              {cta.button}
-            </a>
-          </div>
+          <a className="cta-badge" href="https://hackclub.com/" target="_blank" rel="noopener">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small static svg */}
+            <img src="/cta/hack-club-icon.svg" alt="" width={28} height={28} />
+            Hack Club
+          </a>
+          <h2>{cta.title}</h2>
+          <p>{cta.body}</p>
+          {cta.reward && (
+            <p className="cta-reward">
+              <span>{cta.reward}</span>
+            </p>
+          )}
+          <a className="pill pill-red" href={cta.href} target="_blank" rel="noopener">
+            {cta.button}
+          </a>
         </div>
+        <CtaFan />
       </section>
     </>
   );

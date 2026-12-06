@@ -15,9 +15,6 @@
   --navy: #1f1a2e;
   --cream: #e9c48c;
   --lilac: #dcd9ea;
-  --band: #1f1a2e;
-  --band-ink: #f1eee8;
-  --band-muted: #cfcbdc;
   --pre: #1f1a2e;
   --foot: #f5f0e5;
   --stripe: #1f1a2e;
@@ -49,9 +46,6 @@
   --tint: #1c1b19;
   --green: #a3c29d;
   --green-ink: #a3c29d;
-  --band: #ece7dc;
-  --band-ink: #121110;
-  --band-muted: #56514a;
   --pre: #1c1b19;
   --foot: #1a1917;
   --stripe: #ece7dc;
@@ -910,160 +904,186 @@ p {
   border-color: var(--ink);
 }
 
-/* The closing band, after hackclub.com: Hack Club photos fanned down both edges, the text
-   centred between them, and the Hack Club flag hanging from the perforated top edge. */
+/* The closing band: deep navy lit by soft glows of the stamp's colours, the pitch centred,
+   and a hand of Hack Club photos rising from the bottom edge (see components/cta-fan.tsx). */
 .cta {
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  background: var(--band);
-  color: var(--band-ink);
+  color: #f1eee8;
+  background:
+    radial-gradient(55% 70% at 12% 18%, rgba(229, 83, 79, 0.42), transparent 70%),
+    radial-gradient(45% 60% at 88% 22%, rgba(92, 127, 90, 0.5), transparent 70%),
+    radial-gradient(60% 55% at 50% 105%, rgba(233, 196, 140, 0.3), transparent 70%),
+    #1c1830;
 }
+/* fine grain, so the glows read like light on paper rather than a flat gradient */
 .cta::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 3;
-  height: 9px;
-  background: radial-gradient(circle at 50% 0, var(--paper) 8px, transparent 8.6px) 50% 0 / 28px 9px repeat-x;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .cta-inner {
   position: relative;
   z-index: 2;
-  max-width: 600px;
+  max-width: 640px;
   margin: 0 auto;
-  padding: clamp(120px, 13vw, 150px) var(--gutter) 40px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  text-align: center;
-}
-
-.cta-flag {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 4;
-  display: block;
-  width: clamp(130px, 14vw, 170px);
-  margin-left: calc(clamp(130px, 14vw, 170px) / -2);
-  transform-origin: 6% 0;
-}
-.cta-flag img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.cta-flag:hover,
-.cta-flag:focus-visible {
-  animation: flag-wave 0.9s ease-in-out;
-}
-@keyframes flag-wave {
-  0% { transform: rotate(0); }
-  25% { transform: rotate(-7deg); }
-  50% { transform: rotate(4deg); }
-  75% { transform: rotate(-2deg); }
-  100% { transform: rotate(0); }
-}
-
-.cta-text {
+  padding: clamp(72px, 10vw, 104px) var(--gutter) 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
+  text-align: center;
 }
+
+.cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 14px 4px 4px;
+  border: 1px solid rgba(241, 238, 232, 0.22);
+  border-radius: 999px;
+  background: rgba(241, 238, 232, 0.06);
+  color: #f1eee8;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cta-badge img {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+.cta-badge:hover {
+  background: rgba(241, 238, 232, 0.14);
+  border-color: rgba(241, 238, 232, 0.4);
+}
+
 .cta h2 {
-  font-size: clamp(2.2rem, 5.6vw, 3.6rem);
-  line-height: 1.05;
+  margin-top: 6px;
+  font-size: clamp(2.3rem, 6vw, 3.8rem);
+  line-height: 1.04;
   text-wrap: balance;
 }
-.cta-text p {
+.cta-inner > p {
   font-size: clamp(1.05rem, 2.6vw, 1.2rem);
   line-height: 1.55;
-  max-width: 28em;
-  color: var(--band-muted);
+  max-width: 27em;
+  color: #c9c4d6;
   text-wrap: balance;
 }
+.cta .cta-reward {
+  color: #fff;
+  font-size: clamp(1.2rem, 3vw, 1.45rem);
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.cta-reward span {
+  padding: 0 0.15em;
+  background: linear-gradient(transparent 62%, rgba(229, 83, 79, 0.55) 62%, rgba(229, 83, 79, 0.55) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .pill-red {
-  margin-top: 8px;
+  margin-top: 10px;
   background: var(--red);
   border-color: var(--red);
   color: #fff;
   font-size: 16px;
   padding: 14px 28px;
-  box-shadow: 0 4px 0 #b83a37;
+  box-shadow: 0 4px 0 #a8322f;
   transition: transform 0.12s, box-shadow 0.12s;
 }
 .pill-red:hover {
   background: var(--red);
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 #b83a37;
+  box-shadow: 0 6px 0 #a8322f;
 }
 .pill-red:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #b83a37;
+  box-shadow: 0 1px 0 #a8322f;
 }
 
-/* the photos: a layer behind the text on wide screens, a fanned strip under it on phones */
-.cta-photos {
+/* The hand of photos. Every card pivots on one point far below the band, so rotating
+   them by --a spreads them in an arc; --da, --lift and --s are set by the script. */
+.cta-fan {
+  --cw: clamp(118px, 17vw, 220px);
   position: relative;
-  order: 2;
-  height: 270px;
-  margin: 0 var(--gutter) 40px;
-  pointer-events: none;
+  z-index: 1;
+  height: calc(var(--cw) * 1.25 * 0.86 + 70px);
+  margin-top: clamp(36px, 5vw, 56px);
+  touch-action: pan-y;
 }
-.pin {
+.fan-card {
   position: absolute;
-  left: var(--sx);
-  top: var(--sy);
-  width: var(--sw);
-  transform: translate(var(--mx, 0), var(--my, 0)) rotate(calc(var(--r) + var(--mr, 0deg))) scale(var(--ms, 1));
+  left: 50%;
+  bottom: calc(var(--cw) * 1.25 * -0.14);
+  width: var(--cw);
+  margin-left: calc(var(--cw) / -2);
+  transform-origin: 50% 260%;
+  transform: rotate(calc(var(--a) + var(--da, 0deg))) translateY(var(--lift, 0px)) scale(var(--s, 1));
   will-change: transform;
 }
-.pin-wide-only {
-  display: none;
-}
-.pin img {
+/* cropped to portrait, like playing cards */
+.fan-card img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 18px 40px rgba(8, 6, 20, 0.55);
+  user-select: none;
+  -webkit-user-select: none;
 }
-/* rounded corners and a thin white edge, like the photos on hackclub.com */
-.pin-photo img {
-  border: 3px solid #fff;
-  border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+.fan-sticker {
+  position: absolute;
+  z-index: 20;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+  animation: bob 5s ease-in-out infinite;
 }
-.pin-sticker img {
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+.fan-sticker-left {
+  width: clamp(54px, 6.5vw, 84px);
+  left: calc(50% - var(--cw) * 2.45);
+  top: 40px;
+  --tilt: -12deg;
 }
-
-@media (min-width: 821px) {
-  .cta {
-    min-height: clamp(580px, 52vw, 680px);
-    justify-content: center;
+.fan-sticker-right {
+  width: clamp(64px, 8vw, 104px);
+  left: calc(50% + var(--cw) * 1.95);
+  top: 22px;
+  --tilt: 10deg;
+  animation-delay: -2.5s;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt));
   }
-  .cta-inner {
-    padding-bottom: 80px;
+  50% {
+    transform: translateY(-8px) rotate(calc(var(--tilt) * -0.4));
   }
-  .cta-photos {
-    position: absolute;
-    inset: 0;
-    height: auto;
-    margin: 0;
+}
+@media (max-width: 700px) {
+  .fan-sticker-left {
+    left: 3%;
+    top: 4px;
   }
-  .pin {
-    left: var(--dx);
-    top: var(--dy);
-    width: var(--dw);
-  }
-  .pin-wide-only {
-    display: block;
+  .fan-sticker-right {
+    left: auto;
+    right: 3%;
+    top: -10px;
   }
 }
 

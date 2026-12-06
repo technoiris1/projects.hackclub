@@ -2,12 +2,14 @@
 // To add one: add an entry here, then set `cta: "<key>"` on the projects that
 // should use it. The API rejects any `cta` that is not a key of this object.
 
-export type Cta = { title: string; body: string; button: string; href: string };
+// `reward` is an optional line shown highlighted under the body.
+export type Cta = { title: string; body: string; reward?: string; button: string; href: string };
 
 export const ctas = {
   hackclub: {
     title: "Want to build stuff like this?",
-    body: "Hack Club is a community of teenagers (13–18) who build things together. It's free, and you get help, friends and real prizes for shipping projects.",
+    body: "Hack Club is a free community of teenagers (13–18) who build things together, with help and friends along the way.",
+    reward: "Make something cool, and we'll reward you for it.",
     button: "Join Hack Club",
     href: "https://hackclub.com",
   },
