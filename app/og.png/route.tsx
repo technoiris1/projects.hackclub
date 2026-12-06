@@ -3,5 +3,5 @@ import { ogImage } from "@/lib/og";
 export const dynamic = "force-dynamic";
 
 export function GET() {
-  return ogImage("Things teenagers built.", 86400);
+  return ogImage("Teenagers making cool stuff", 86400);
 }

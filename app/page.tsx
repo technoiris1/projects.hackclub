@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "@/components/site-header";
+import Image from "next/image";
+import stamp from "@/public/stamp.png";
 import { getPublishedProjects, getSearchIndex } from "@/lib/data";
 import { matchesSearch, searchWords, type Card } from "@/lib/search";
 import { coverPath, INSTAGRAM_URL, SITE_NAME, siteUrl } from "@/lib/site";
@@ -12,7 +13,7 @@ export function generateMetadata(): Metadata {
   return {
     alternates: { canonical: `${url}/` },
     openGraph: {
-      title: "Things teenagers built",
+      title: "Teenagers making cool stuff",
       description: `Every project from the ${SITE_NAME} reels, with the full story behind each one.`,
       url: `${url}/`,
       images: [{ url: `${url}/og.png`, width: 1200, height: 630 }],
@@ -55,19 +56,20 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <>
-      <SiteHeader />
       <main className="home">
-        <p className="kicker">The project files</p>
-        <h1 className="headline">
-          Things teenagers <span className="mark">built.</span>
-        </h1>
-        <p className="lede">
-          Every project from the{" "}
-          <a href={INSTAGRAM_URL} rel="noopener">
-            {SITE_NAME}
-          </a>{" "}
-          reels, with the full story behind each one.
-        </p>
+        <header className="hero">
+          <Image className="hero-stamp" src={stamp} alt={`${SITE_NAME} logo`} width={223} height={223} sizes="(max-width: 600px) 140px, 223px" priority />
+          <h1 className="headline">
+            Teenagers making <em className="accent">cool stuff</em>
+          </h1>
+          <p className="lede">
+            Every project from the{" "}
+            <a href={INSTAGRAM_URL} rel="noopener">
+              {SITE_NAME}
+            </a>{" "}
+            reels, with the full story behind each one.
+          </p>
+        </header>
         {failed ? (
           <div className="empty">
             <h2>The projects can&apos;t be loaded right now.</h2>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCta } from "@/lib/ctas";
 import { compactNumber, relativeTime, type RepoInfo } from "@/lib/github";
 import { parseReel, parseRepo } from "@/lib/schema";
+import { SiteHeader } from "./site-header";
 
 export type ViewProject = {
   title: string;
@@ -16,7 +17,13 @@ export type ViewProject = {
   cta: string;
 };
 
-export function RepoBar({ repoUrl, info }: { repoUrl: string; info: RepoInfo | null }) {
+// Minutes to read the story, at 250 words a minute.
+function readingMinutes(html: string): number {
+  const words = html.replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 250));
+}
+
+function RepoBar({ repoUrl, info }: { repoUrl: string; info: RepoInfo | null }) {
   const repo = parseRepo(repoUrl);
   const name = repo ? `${repo.owner}/${repo.repo}` : repoUrl.replace("https://github.com/", "");
   const facts: string[] = [];
@@ -46,17 +53,15 @@ export function RepoBar({ repoUrl, info }: { repoUrl: string; info: RepoInfo | n
   );
 }
 
-// The whole project page below the repo bar. Used by the public page and the admin preview.
-export function ProjectView({ project: p }: { project: ViewProject }) {
+// The whole project page. Used by the public page and the admin preview.
+export function ProjectView({ project: p, repoInfo }: { project: ViewProject; repoInfo: RepoInfo | null }) {
   const reel = p.reels[0] ? parseReel(p.reels[0]) : null;
   const cta = getCta(p.cta);
   return (
     <>
+      <SiteHeader />
       <main className={reel ? "project has-reel" : "project"}>
         <div className="project-head">
-          <Link href="/" className="back">
-            ← All projects
-          </Link>
           <h1>{p.title}</h1>
           <p className="project-summary">{p.summary}</p>
           <p className="byline">
@@ -65,6 +70,10 @@ export function ProjectView({ project: p }: { project: ViewProject }) {
               @{p.maker}
             </a>
             {p.program ? ` for ${p.program}` : ""}
+            <span className="sep" aria-hidden="true">
+              ·
+            </span>
+            {readingMinutes(p.body_html)} min read
           </p>
           <div className="pills">
             <a className="pill pill-primary" href={p.repo_url} rel="noopener">
@@ -81,6 +90,7 @@ export function ProjectView({ project: p }: { project: ViewProject }) {
               </a>
             ))}
           </div>
+          <RepoBar repoUrl={p.repo_url} info={repoInfo} />
         </div>
         {reel && (
           <aside className="reel">

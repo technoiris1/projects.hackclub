@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ProjectView, RepoBar, type ViewProject } from "@/components/project-view";
+import { ProjectView, type ViewProject } from "@/components/project-view";
 import { api, loadKey } from "./client";
 
 type Loaded = ViewProject & { slug: string; status: string };
@@ -37,8 +37,7 @@ export function Preview({ slug }: { slug: string }) {
       <div className="preview-banner">
         Preview of /{project.slug} ({project.status}). <Link href="/admin">Back to admin</Link>
       </div>
-      <RepoBar repoUrl={project.repo_url} info={null} />
-      <ProjectView project={project} />
+      <ProjectView project={project} repoInfo={null} />
     </>
   );
 }

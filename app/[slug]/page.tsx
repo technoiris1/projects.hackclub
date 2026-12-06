@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProjectView, RepoBar } from "@/components/project-view";
+import { ProjectView } from "@/components/project-view";
 import { getPublishedProject } from "@/lib/data";
 import { getRepoInfo } from "@/lib/github";
 import { parseRepo } from "@/lib/schema";
@@ -34,10 +34,5 @@ export default async function ProjectPage({ params }: Props) {
   if (!p) notFound();
   const repo = parseRepo(p.repo_url);
   const info = repo ? await getRepoInfo(repo.owner, repo.repo) : null;
-  return (
-    <>
-      <RepoBar repoUrl={p.repo_url} info={info} />
-      <ProjectView project={p} />
-    </>
-  );
+  return <ProjectView project={p} repoInfo={info} />;
 }

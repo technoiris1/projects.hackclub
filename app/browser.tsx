@@ -113,20 +113,26 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
           </button>
         </div>
       ) : (
-        <ul className="grid">
+        <>
+          <p className="count" aria-live="polite">
+            {visible.length === cards.length ? `${cards.length} ${cards.length === 1 ? "story" : "stories"}` : `${visible.length} of ${cards.length} stories`}
+          </p>
+          <ul className="grid">
           {visible.map((c) => (
             <li key={c.slug}>
               <Link href={`/${c.slug}`} className="card">
                 {c.cover ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- covers are already resized by the API
-                  <img className="card-cover" src={c.cover} alt="" width={720} height={900} loading="lazy" decoding="async" />
+                  <div className="card-cover">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- covers are already resized by the API */}
+                    <img src={c.cover} alt="" width={720} height={900} loading="lazy" decoding="async" />
+                  </div>
                 ) : (
                   <div className="card-cover card-cover-fallback" aria-hidden="true">
-                    <span>{c.title}</span>
+                    <span>{[...c.title][0]}</span>
                   </div>
                 )}
-                {c.tags[0] && <span className="card-tag">{c.tags[0]}</span>}
                 <div className="card-text">
+                  {c.tags[0] && <span className="card-tag">{c.tags[0]}</span>}
                   <h2>{c.title}</h2>
                   <p>{c.summary}</p>
                   <p className="card-meta">
@@ -137,7 +143,8 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
               </Link>
             </li>
           ))}
-        </ul>
+          </ul>
+        </>
       )}
     </>
   );
