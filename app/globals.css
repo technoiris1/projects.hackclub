@@ -220,8 +220,8 @@ p {
   color: var(--green-ink);
 }
 
-/* The footer is the back of a postcard: an airmail edge, the message on the left,
-   and the stamp, postmark and address lines (the links) on the right. */
+/* The footer is the back of a postcard: an airmail edge, the logo and message on the left,
+   and the links as address lines on the right. */
 .footer {
   position: relative;
   background: var(--foot);
@@ -270,52 +270,32 @@ p {
   line-height: 1.55;
 }
 .postcard-message .footer-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
   margin-bottom: 4px;
   font-size: clamp(2.1rem, 6vw, 3.2rem);
   line-height: 1.05;
   letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
-.footer-mark span {
-  color: var(--green);
-}
-
-.postage {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-.postmark {
-  flex: none;
-  width: min(250px, 62%);
-  height: auto;
-  margin-right: -34px;
-  position: relative;
-  z-index: 1;
-  opacity: 0.72;
-  transform: rotate(-7deg);
-}
-.postmark-ring {
-  font-family: var(--sans);
-  font-size: 7.6px;
-  font-weight: 500;
-}
-.postmark-year {
-  font-family: var(--serif);
-  font-size: 17px;
-}
-.postage-stamp {
+.footer-mark img {
   display: block;
   flex: none;
-  width: 104px;
-  height: 104px;
-  transform: rotate(3deg);
-  box-shadow: 0 1px 0 var(--hair);
+  width: 1.25em;
+  height: 1.25em;
+}
+.footer-mark span {
+  min-width: 0;
+}
+.footer-mark em {
+  font-style: normal;
+  color: var(--green);
 }
 
 .address {
   list-style: none;
-  margin: 26px 0 0;
+  margin: 0;
   padding: 0;
 }
 .address a {
@@ -327,21 +307,15 @@ p {
   color: var(--ink);
   font-size: 1.3rem;
   text-decoration: none;
-  transition: color 0.12s, padding 0.2s;
 }
 .address a span:last-child {
   font-family: var(--sans);
   font-size: 0.9rem;
   color: var(--muted);
-  transition: transform 0.2s, color 0.12s;
 }
-.address a:hover {
-  color: var(--green-ink);
-  padding-left: 10px;
-}
+.address a:hover,
 .address a:hover span:last-child {
   color: var(--green-ink);
-  transform: translate(2px, -2px);
 }
 
 .footer-bottom {
