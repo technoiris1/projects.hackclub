@@ -4,6 +4,7 @@ import stamp from "@/public/stamp.png";
 import { getPublishedProjects, getSearchIndex } from "@/lib/data";
 import { matchesSearch, searchWords, type Card } from "@/lib/search";
 import { coverPath, INSTAGRAM_URL, SITE_NAME, siteUrl } from "@/lib/site";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Browser } from "./browser";
 
 export const dynamic = "force-dynamic";
@@ -57,6 +58,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   return (
     <>
       <main className="home">
+        <ThemeToggle className="home-toggle" />
         <header className="hero">
           <Image className="hero-stamp" src={stamp} alt={`${SITE_NAME} logo`} width={223} height={223} sizes="(max-width: 600px) 140px, 223px" priority />
           <h1 className="headline">

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
-import { FOOTER_TEXT, SITE_NAME, siteUrl } from "@/lib/site";
+import { SiteFooter } from "@/components/site-footer";
+import { SITE_NAME, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // Downloaded at build time and served from this site: no requests to Google at runtime.
@@ -23,20 +24,21 @@ export function generateMetadata(): Metadata {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#14121c" },
-  ],
+  themeColor: "#ffffff",
 };
+
+// Light is the default. A reader who picked dark gets it before the first paint.
+const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <div className="page">{children}</div>
-        <footer className="footer">
-          <p>{FOOTER_TEXT}</p>
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );

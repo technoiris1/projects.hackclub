@@ -16,6 +16,13 @@
   --cream: #e9c48c;
   --lilac: #dcd9ea;
   --band: #1f1a2e;
+  --band-ink: #f1eee8;
+  --band-muted: #cfcbdc;
+  --band-button: #ffffff;
+  --band-button-ink: #1f1a2e;
+  --pre: #1f1a2e;
+  --foot: #f5f0e5;
+  --stripe: #1f1a2e;
 
   /* names the admin styles still use */
   --card: var(--tint);
@@ -31,20 +38,28 @@
 
   --width: 1120px;
   --gutter: 24px;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #14121c;
-    --ink: #f1eee8;
-    --muted: #a5a1b3;
-    --hair: rgba(241, 238, 232, 0.17);
-    --tint: #1e1b2a;
-    --green: #9cc099;
-    --green-ink: #9cc099;
-    --band: #231e35;
-  }
+/* Dark is the night edition: warm black paper, cream ink, and the closing band flips to cream.
+   It is only used when the reader picks it with the toggle. */
+:root[data-theme="dark"] {
+  --paper: #121110;
+  --ink: #ece7dc;
+  --muted: #9c968b;
+  --hair: rgba(236, 231, 220, 0.16);
+  --tint: #1c1b19;
+  --green: #a3c29d;
+  --green-ink: #a3c29d;
+  --band: #ece7dc;
+  --band-ink: #121110;
+  --band-muted: #56514a;
+  --band-button: #121110;
+  --band-button-ink: #ece7dc;
+  --pre: #1c1b19;
+  --foot: #1a1917;
+  --stripe: #ece7dc;
+  color-scheme: dark;
 }
 
 *,
@@ -54,6 +69,7 @@
 }
 
 html {
+  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -156,6 +172,43 @@ p {
   text-underline-offset: 0.25em;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--hair);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.12s, transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.theme-toggle:hover {
+  border-color: var(--ink);
+  transform: rotate(18deg);
+}
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+.home-toggle {
+  position: absolute;
+  top: 20px;
+  right: var(--gutter);
+}
+
 .header-link {
   color: var(--muted);
   text-decoration: none;
@@ -167,18 +220,151 @@ p {
   color: var(--green-ink);
 }
 
+/* The footer is the back of a postcard: an airmail edge, the message on the left,
+   and the stamp, postmark and address lines (the links) on the right. */
 .footer {
-  border-top: 1px solid var(--hair);
-  padding: 26px var(--gutter) 34px;
-  font-family: var(--sans);
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--muted);
-  text-align: center;
+  position: relative;
+  background: var(--foot);
+  color: var(--ink);
 }
-.footer p {
-  max-width: 560px;
+.footer::before {
+  content: "";
+  display: block;
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--red) 0 16px, transparent 16px 26px, var(--stripe) 26px 42px, transparent 42px 52px);
+}
+.footer-inner {
+  max-width: var(--width);
   margin: 0 auto;
+  padding: clamp(48px, 7vw, 76px) var(--gutter) 30px;
+}
+
+.postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+}
+@media (min-width: 800px) {
+  .postcard {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 0;
+  }
+  .postcard-message {
+    padding-right: 64px;
+  }
+  .postcard-address {
+    padding-left: 64px;
+    border-left: 1px solid var(--ink);
+  }
+}
+
+.postcard-message {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+}
+.postcard-message p {
+  max-width: 31em;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+.postcard-message .footer-mark {
+  margin-bottom: 4px;
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.footer-mark span {
+  color: var(--green);
+}
+
+.postage {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.postmark {
+  flex: none;
+  width: min(250px, 62%);
+  height: auto;
+  margin-right: -34px;
+  position: relative;
+  z-index: 1;
+  opacity: 0.72;
+  transform: rotate(-7deg);
+}
+.postmark-ring {
+  font-family: var(--sans);
+  font-size: 7.6px;
+  font-weight: 500;
+}
+.postmark-year {
+  font-family: var(--serif);
+  font-size: 17px;
+}
+.postage-stamp {
+  display: block;
+  flex: none;
+  width: 104px;
+  height: 104px;
+  transform: rotate(3deg);
+  box-shadow: 0 1px 0 var(--hair);
+}
+
+.address {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+}
+.address a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 11px 2px 9px;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 1.3rem;
+  text-decoration: none;
+  transition: color 0.12s, padding 0.2s;
+}
+.address a span:last-child {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: transform 0.2s, color 0.12s;
+}
+.address a:hover {
+  color: var(--green-ink);
+  padding-left: 10px;
+}
+.address a:hover span:last-child {
+  color: var(--green-ink);
+  transform: translate(2px, -2px);
+}
+
+.footer-bottom {
+  margin-top: clamp(48px, 7vw, 72px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.footer-bottom .heart {
+  color: var(--red);
+}
+.footer-bottom a {
+  color: var(--green-ink);
+  text-decoration: none;
+}
+.footer-bottom a:hover {
+  text-decoration: underline;
 }
 
 /* ---------- home ---------- */
@@ -187,6 +373,7 @@ p {
   max-width: var(--width);
   margin: 0 auto;
   padding: clamp(44px, 7vw, 76px) var(--gutter) 110px;
+  position: relative;
 }
 
 .hero {
@@ -380,6 +567,23 @@ p {
   background: var(--navy);
   color: #f1eee8;
 }
+/* at night the blocks go deep and the letters carry the colour */
+:root[data-theme="dark"] .card-cover-fallback {
+  background: #2a2637;
+  color: var(--lilac);
+}
+:root[data-theme="dark"] .grid > li:nth-child(4n + 2) .card-cover-fallback {
+  background: #2c402b;
+  color: #cfe3cb;
+}
+:root[data-theme="dark"] .grid > li:nth-child(4n + 3) .card-cover-fallback {
+  background: #45371f;
+  color: var(--cream);
+}
+:root[data-theme="dark"] .grid > li:nth-child(4n + 4) .card-cover-fallback {
+  background: var(--navy);
+  color: var(--red);
+}
 
 .card-text {
   display: flex;
@@ -476,15 +680,13 @@ p {
   border-color: var(--green-ink);
   color: #fff;
 }
-@media (prefers-color-scheme: dark) {
-  .pill-primary:hover {
-    color: #14121c;
-  }
+:root[data-theme="dark"] .pill-primary:hover {
+  color: #121110;
 }
 .pill-white {
-  background: #fff;
-  border-color: #fff;
-  color: #1f1a2e;
+  background: var(--band-button);
+  border-color: var(--band-button);
+  color: var(--band-button-ink);
   font-size: 16px;
   padding: 14px 26px;
 }
@@ -704,7 +906,7 @@ p {
   padding: 0.12em 0.36em;
 }
 .prose pre {
-  background: #1f1a2e;
+  background: var(--pre);
   color: #f1eee8;
   border-radius: 8px;
   padding: 16px 18px;
@@ -769,7 +971,7 @@ p {
 .cta {
   position: relative;
   background: var(--band);
-  color: #f1eee8;
+  color: var(--band-ink);
   text-align: center;
 }
 .cta::before {
@@ -798,17 +1000,16 @@ p {
   font-size: clamp(1.05rem, 2.6vw, 1.2rem);
   line-height: 1.5;
   max-width: 30em;
-  color: #cfcbdc;
+  color: var(--band-muted);
 }
 .cta .pill {
   margin-top: 10px;
 }
-.cta + .footer,
-.page:has(.cta) + .footer {
-  border-top: 0;
-}
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
