@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
+import { FreshStart } from "@/components/fresh-start";
 import { SiteFooter } from "@/components/site-footer";
 import { SITE_NAME, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -28,7 +29,8 @@ export const viewport: Viewport = {
 };
 
 // Light is the default. A reader who picked dark gets it before the first paint.
-const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
+// Scroll positions are not remembered: every page opens at the top (see FreshStart).
+const THEME_SCRIPT = `try{history.scrollRestoration="manual";if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -37,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
+        <FreshStart />
         <div className="page">{children}</div>
         <SiteFooter />
       </body>
