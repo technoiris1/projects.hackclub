@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { IconSearch } from "@/components/icons";
 import { matchesSearch, searchWords, tagsInUse, type Card } from "@/lib/search";
 
 type Props = { cards: Card[]; initialQ: string; initialTag: string; initialMatches: string[] | null };
@@ -78,41 +77,38 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
 
   return (
     <>
-      <div className="controls">
-        <label className="field">
-          <IconSearch width={16} height={16} />
-          <input
-            type="search"
-            value={q}
-            onChange={(e) => {
-              loadBodies();
-              update(e.target.value, tag);
-            }}
-            onFocus={loadBodies}
-            placeholder={`Search ${cards.length} project${cards.length === 1 ? "" : "s"}…`}
-            aria-label="Search projects"
-            autoComplete="off"
-            enterKeyHint="search"
-          />
-        </label>
-        {tags.length > 0 && (
-          <div className="tabs tabs-wrap" role="group" aria-label="Filter by tag">
-            <button type="button" className="tab" aria-pressed={!tag} onClick={() => update(q, "")}>
-              All
-            </button>
-            {tags.map((t) => (
-              <button key={t} type="button" className="tab" aria-pressed={tag === t} onClick={() => update(q, tag === t ? "" : t)}>
-                {t}
-              </button>
-            ))}
-          </div>
-        )}
+      <div className="search">
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => {
+            loadBodies();
+            update(e.target.value, tag);
+          }}
+          onFocus={loadBodies}
+          placeholder={`Search ${cards.length} project${cards.length === 1 ? "" : "s"}…`}
+          aria-label="Search projects"
+          autoComplete="off"
+          enterKeyHint="search"
+        />
       </div>
+      {tags.length > 0 && (
+        <div className="chips" role="group" aria-label="Filter by tag">
+          <button type="button" className="chip" aria-pressed={!tag} onClick={() => update(q, "")}>
+            All
+          </button>
+          {tags.map((t) => (
+            <button key={t} type="button" className="chip" aria-pressed={tag === t} onClick={() => update(q, tag === t ? "" : t)}>
+              {t}
+            </button>
+          ))}
+        </div>
+      )}
       {visible.length === 0 ? (
-        <div className="card empty">
+        <div className="empty">
           <h2>Nothing matches that yet.</h2>
           <p>Try fewer words or a different tag.</p>
-          <button type="button" className="btn-secondary" onClick={() => update("", "")}>
+          <button type="button" className="pill" onClick={() => update("", "")}>
             Show all projects
           </button>
         </div>
@@ -120,7 +116,7 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
         <ul className="grid">
           {visible.map((c) => (
             <li key={c.slug}>
-              <Link href={`/${c.slug}`} className="card project-card">
+              <Link href={`/${c.slug}`} className="card">
                 {c.cover ? (
                   // eslint-disable-next-line @next/next/no-img-element -- covers are already resized by the API
                   <img className="card-cover" src={c.cover} alt="" width={720} height={900} loading="lazy" decoding="async" />

@@ -37,10 +37,8 @@ export function Preview({ slug }: { slug: string }) {
       <div className="preview-banner">
         Preview of /{project.slug} ({project.status}). <Link href="/admin">Back to admin</Link>
       </div>
-      <div className="content">
-        <RepoBar repoUrl={project.repo_url} info={null} />
-        <ProjectView project={project} />
-      </div>
+      <RepoBar repoUrl={project.repo_url} info={null} />
+      <ProjectView project={project} />
     </>
   );
 }

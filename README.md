@@ -47,9 +47,8 @@ Commands:
 | `npm run seed` | insert the seed projects (skips ones that exist) |
 | `npm run key -- create <name> <scopes...>` / `revoke <name>` / `list` | manage API keys |
 
-The look follows Mill: Inter (downloaded once at build time by `next/font` and served from the site itself), a
-sidebar on wide screens, and a Light/Dark switch that remembers the visitor's choice. All styles are in
-`app/globals.css`.
+The font is Phantom Sans. Put `PhantomSans-Regular.woff` and `PhantomSans-Bold.woff` in `public/fonts/`; until
+then the site falls back to the system font.
 
 ## Deploying on Orchard
 

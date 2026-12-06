@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
-import { themeScript } from "@/components/theme-toggle";
-import { SITE_NAME, siteUrl } from "@/lib/site";
+import { FOOTER_TEXT, SITE_NAME, siteUrl } from "@/lib/site";
 import "./globals.css";
-
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 
 const DESCRIPTION = "Every project from the projects.hackclub reels, with the full story behind each one.";
 
@@ -18,16 +14,24 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f9fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#17171d" },
+  ],
+};
 
-// Only the document shell. The sidebar lives in app/(site)/layout.tsx.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={inter.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body>{children}</body>
+    <html lang="en">
+      <body>
+        <div className="page">{children}</div>
+        <footer className="footer">
+          <p>{FOOTER_TEXT}</p>
+        </footer>
+      </body>
     </html>
   );
 }
