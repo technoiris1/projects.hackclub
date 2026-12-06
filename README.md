@@ -47,8 +47,9 @@ Commands:
 | `npm run seed` | insert the seed projects (skips ones that exist) |
 | `npm run key -- create <name> <scopes...>` / `revoke <name>` / `list` | manage API keys |
 
-The font is Phantom Sans. Put `PhantomSans-Regular.woff` and `PhantomSans-Bold.woff` in `public/fonts/`; until
-then the site falls back to the system font.
+The design is a print-zine look: paper and ink colours, hard offset shadows, Hack Club red as the spot colour.
+Fonts are Anybody (headlines), Newsreader (reading text) and DM Mono (labels), downloaded once at build time by
+`next/font` and served from the site itself. All styles are in `app/globals.css`; dark mode follows the device.
 
 ## Deploying on Orchard
 

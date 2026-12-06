@@ -57,7 +57,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
     <>
       <SiteHeader />
       <main className="home">
-        <h1 className="headline">Things teenagers built.</h1>
+        <p className="kicker">The project files</p>
+        <h1 className="headline">
+          Things teenagers <span className="mark">built.</span>
+        </h1>
         <p className="lede">
           Every project from the{" "}
           <a href={INSTAGRAM_URL} rel="noopener">

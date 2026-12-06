@@ -125,6 +125,7 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
                     <span>{c.title}</span>
                   </div>
                 )}
+                {c.tags[0] && <span className="card-tag">{c.tags[0]}</span>}
                 <div className="card-text">
                   <h2>{c.title}</h2>
                   <p>{c.summary}</p>
