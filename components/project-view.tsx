@@ -3,7 +3,7 @@ import { getCta } from "@/lib/ctas";
 import { compactNumber, relativeTime, type RepoInfo } from "@/lib/github";
 import { parseReel, parseRepo } from "@/lib/schema";
 import { isCategory } from "@/lib/search";
-import { CtaFan } from "./cta-fan";
+import { CtaGlobe } from "./cta-globe";
 import { SiteHeader } from "./site-header";
 
 export type ViewProject = {
@@ -127,23 +127,28 @@ export function ProjectView({ project: p, repoInfo }: { project: ViewProject; re
       </main>
       <section className="cta">
         <div className="cta-inner">
-          <a className="cta-badge" href="https://hackclub.com/" target="_blank" rel="noopener">
-            {/* eslint-disable-next-line @next/next/no-img-element -- a small static svg */}
-            <img src="/cta/hack-club-icon.svg" alt="" width={28} height={28} />
-            Hack Club
-          </a>
-          <h2>{cta.title}</h2>
-          <p>{cta.body}</p>
-          {cta.reward && (
-            <p className="cta-reward">
-              <span>{cta.reward}</span>
-            </p>
-          )}
-          <a className="pill pill-red" href={cta.href} target="_blank" rel="noopener">
-            {cta.button}
-          </a>
+          <div className="cta-text">
+            <a className="cta-logo" href="https://hackclub.com/" target="_blank" rel="noopener" aria-label="Hack Club">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a small static svg */}
+              <img src="/cta/hack-club-flag.svg" alt="" width={144} height={51} />
+            </a>
+            <h2>{cta.title}</h2>
+            <p>{cta.body}</p>
+            {cta.reward && (
+              <p className="cta-reward">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="8" width="18" height="13" rx="2" />
+                  <path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8Zm0 0c2-4 6-4 6-1.5S15 8 12 8Z" />
+                </svg>
+                {cta.reward}
+              </p>
+            )}
+            <a className="pill pill-red" href={cta.href} target="_blank" rel="noopener">
+              {cta.button}
+            </a>
+          </div>
+          <CtaGlobe />
         </div>
-        <CtaFan />
       </section>
     </>
   );

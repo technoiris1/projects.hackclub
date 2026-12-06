@@ -904,99 +904,116 @@ p {
   border-color: var(--ink);
 }
 
-/* The closing band: deep navy lit by soft glows of the stamp's colours, the pitch centred,
-   and a hand of Hack Club photos rising from the bottom edge (see components/cta-fan.tsx). */
+/* The closing band: the pitch on the left, a spinning earth with Hack Club photos in orbit
+   on the right (components/cta-globe.tsx), on navy with a faint field of stars. */
 .cta {
   position: relative;
   overflow: hidden;
   color: #f1eee8;
   background:
-    radial-gradient(55% 70% at 12% 18%, rgba(229, 83, 79, 0.42), transparent 70%),
-    radial-gradient(45% 60% at 88% 22%, rgba(92, 127, 90, 0.5), transparent 70%),
-    radial-gradient(60% 55% at 50% 105%, rgba(233, 196, 140, 0.3), transparent 70%),
-    #1c1830;
+    radial-gradient(38% 70% at 76% 50%, rgba(229, 83, 79, 0.32), transparent 72%),
+    radial-gradient(30% 60% at 8% 100%, rgba(92, 127, 90, 0.3), transparent 72%),
+    #19162b;
 }
-/* fine grain, so the glows read like light on paper rather than a flat gradient */
+/* stars: two offset grids of tiny dots */
 .cta::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.22;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  background:
+    radial-gradient(circle, rgba(241, 238, 232, 0.55) 0.8px, transparent 1.3px) 0 0 / 97px 89px,
+    radial-gradient(circle, rgba(241, 238, 232, 0.35) 0.6px, transparent 1.1px) 41px 57px / 61px 73px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
 }
 .cta-inner {
   position: relative;
-  z-index: 2;
-  max-width: 640px;
+  z-index: 1;
+  max-width: var(--width);
   margin: 0 auto;
-  padding: clamp(72px, 10vw, 104px) var(--gutter) 0;
+  padding: clamp(40px, 5vw, 56px) var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 24px;
+}
+@media (min-width: 860px) {
+  .cta-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 56px;
+  }
+}
+
+.cta-text {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   text-align: center;
+  max-width: 520px;
 }
-
-.cta-badge {
+@media (min-width: 860px) {
+  .cta-text {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+.cta-logo {
+  display: block;
+  width: clamp(116px, 12vw, 144px);
+  margin-bottom: 4px;
+  transform-origin: 0 100%;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.cta-logo:hover {
+  transform: rotate(-4deg) scale(1.04);
+}
+.cta-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cta h2 {
+  font-size: clamp(2.1rem, 4.6vw, 3.2rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.cta-text > p {
+  font-size: clamp(1.05rem, 2.4vw, 1.18rem);
+  line-height: 1.55;
+  max-width: 26em;
+  color: #cdc8da;
+  text-wrap: pretty;
+}
+/* the reward: a solid cream chip, so it reads at a glance */
+.cta .cta-reward {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 4px 14px 4px 4px;
-  border: 1px solid rgba(241, 238, 232, 0.22);
-  border-radius: 999px;
-  background: rgba(241, 238, 232, 0.06);
-  color: #f1eee8;
+  padding: 8px 15px 8px 12px;
+  border-radius: 10px;
+  background: #f5e6c8;
+  color: #19162b;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  text-decoration: none;
-  transition: background 0.15s, border-color 0.15s;
+  line-height: 1.3;
+  text-align: left;
 }
-.cta-badge img {
-  display: block;
-  width: 28px;
-  height: 28px;
-}
-.cta-badge:hover {
-  background: rgba(241, 238, 232, 0.14);
-  border-color: rgba(241, 238, 232, 0.4);
-}
-
-.cta h2 {
-  margin-top: 6px;
-  font-size: clamp(2.3rem, 6vw, 3.8rem);
-  line-height: 1.04;
-  text-wrap: balance;
-}
-.cta-inner > p {
-  font-size: clamp(1.05rem, 2.6vw, 1.2rem);
-  line-height: 1.55;
-  max-width: 27em;
-  color: #c9c4d6;
-  text-wrap: balance;
-}
-.cta .cta-reward {
-  color: #fff;
-  font-size: clamp(1.2rem, 3vw, 1.45rem);
-  font-style: italic;
-  line-height: 1.45;
-  text-wrap: balance;
-}
-.cta-reward span {
-  padding: 0 0.15em;
-  background: linear-gradient(transparent 62%, rgba(229, 83, 79, 0.55) 62%, rgba(229, 83, 79, 0.55) 92%, transparent 92%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+.cta-reward svg {
+  flex: none;
+  color: #c8403c;
 }
 .pill-red {
-  margin-top: 10px;
+  margin-top: 6px;
   background: var(--red);
   border-color: var(--red);
   color: #fff;
   font-size: 16px;
-  padding: 14px 28px;
+  padding: 13px 28px;
   box-shadow: 0 4px 0 #a8322f;
   transition: transform 0.12s, box-shadow 0.12s;
 }
@@ -1011,80 +1028,119 @@ p {
   box-shadow: 0 1px 0 #a8322f;
 }
 
-/* The hand of photos. Every card pivots on one point far below the band, so rotating
-   them by --a spreads them in an arc; --da, --lift and --s are set by the script. */
-.cta-fan {
-  --cw: clamp(118px, 17vw, 220px);
+/* The earth and its ring of photos. --g globe size, --r orbit radius, --p photo size. */
+.cta-visual {
+  --g: 150px;
+  --r: 112px;
+  --p: 58px;
   position: relative;
-  z-index: 1;
-  height: calc(var(--cw) * 1.25 * 0.86 + 70px);
-  margin-top: clamp(36px, 5vw, 56px);
-  touch-action: pan-y;
+  width: calc(var(--r) * 2 + var(--p) * 1.2);
+  height: calc(var(--r) * 2 + var(--p) * 1.2);
+  flex: none;
 }
-.fan-card {
+@media (min-width: 860px) {
+  .cta-visual {
+    --g: 230px;
+    --r: 168px;
+    --p: 88px;
+  }
+}
+/* the orbit path */
+.cta-visual::before {
+  content: "";
   position: absolute;
   left: 50%;
-  bottom: calc(var(--cw) * 1.25 * -0.14);
-  width: var(--cw);
-  margin-left: calc(var(--cw) / -2);
-  transform-origin: 50% 260%;
-  transform: rotate(calc(var(--a) + var(--da, 0deg))) translateY(var(--lift, 0px)) scale(var(--s, 1));
-  will-change: transform;
+  top: 50%;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin: calc(var(--r) * -1);
+  border-radius: 50%;
+  border: 1px dashed rgba(241, 238, 232, 0.22);
 }
-/* cropped to portrait, like playing cards */
-.fan-card img {
+.globe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--g);
+  height: var(--g);
+  margin: calc(var(--g) / -2);
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 38% 32%, #3b3566, #221d3d 62%, #17142a);
+  box-shadow:
+    0 0 0 1px rgba(241, 238, 232, 0.16),
+    0 0 70px rgba(229, 83, 79, 0.35);
+}
+.globe-land {
+  position: absolute;
+  inset: 0;
+  background: #e5534f;
+  -webkit-mask: url("/cta/earth.svg") 0 50% / auto 100% repeat-x;
+  mask: url("/cta/earth.svg") 0 50% / auto 100% repeat-x;
+  animation: earth-spin 36s linear infinite;
+}
+@keyframes earth-spin {
+  to {
+    -webkit-mask-position: calc(var(--g) * -2) 50%;
+    mask-position: calc(var(--g) * -2) 50%;
+  }
+}
+/* light from the top left, shadow on the far side, so the flat map reads as a sphere */
+.globe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.28), transparent 38%),
+    radial-gradient(circle at 50% 50%, transparent 52%, rgba(10, 8, 22, 0.65) 100%);
+  box-shadow: inset -18px -22px 40px rgba(10, 8, 22, 0.55);
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  animation: orbit 70s linear infinite;
+}
+.orbit-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--p);
+  height: var(--p);
+  margin: calc(var(--p) / -2);
+  transform: rotate(calc(var(--i) * 60deg)) translateY(calc(var(--r) * -1)) rotate(calc(var(--i) * -60deg));
+}
+.orbit-photo {
+  width: 100%;
+  height: 100%;
+  animation: orbit 70s linear infinite reverse; /* stays upright while the ring turns */
+}
+.orbit-photo img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
-  border-radius: 14px;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 18px 40px rgba(8, 6, 20, 0.55);
-  user-select: none;
-  -webkit-user-select: none;
+  border-radius: 50%;
+  border: 3px solid #f1eee8;
+  box-shadow: 0 10px 24px rgba(8, 6, 20, 0.5);
+  transform: scale(var(--size));
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
-.fan-sticker {
-  position: absolute;
-  z-index: 20;
-  height: auto;
-  pointer-events: none;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
-  animation: bob 5s ease-in-out infinite;
-}
-.fan-sticker-left {
-  width: clamp(54px, 6.5vw, 84px);
-  left: calc(50% - var(--cw) * 2.45);
-  top: 40px;
-  --tilt: -12deg;
-}
-.fan-sticker-right {
-  width: clamp(64px, 8vw, 104px);
-  left: calc(50% + var(--cw) * 1.95);
-  top: 22px;
-  --tilt: 10deg;
-  animation-delay: -2.5s;
-}
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--tilt));
-  }
-  50% {
-    transform: translateY(-8px) rotate(calc(var(--tilt) * -0.4));
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
   }
 }
-@media (max-width: 700px) {
-  .fan-sticker-left {
-    left: 3%;
-    top: 4px;
-  }
-  .fan-sticker-right {
-    left: auto;
-    right: 3%;
-    top: -10px;
-  }
+.cta-visual:hover .orbit,
+.cta-visual:hover .orbit-photo {
+  animation-play-state: paused;
+}
+.orbit-item:hover {
+  z-index: 2;
+}
+.orbit-item:hover img {
+  transform: scale(calc(var(--size) * 1.7));
 }
 
 @media (prefers-reduced-motion: reduce) {
