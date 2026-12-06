@@ -60,8 +60,8 @@ Unknown fields are rejected. A bad request is a 400 that names each field:
 
 ## Covers
 
-Send a png, jpeg or webp of up to 2 MB as base64. Portrait 4:5 works best (for example 1080 x 1350), because cards
-show the cover at 4:5. The server resizes it to a 720 px wide JPEG of at most 300 KB and serves it at
+Send a png, jpeg or webp of up to 2 MB as base64. Portrait 9:16 works best (for example 1080 x 1920), because cards
+show the cover at 9:16, the shape of a reel. Without a cover, the card shows the first reel's thumbnail. The server resizes it to a 720 px wide JPEG of at most 300 KB and serves it at
 `/covers/<slug>.jpg`.
 
 ```sh

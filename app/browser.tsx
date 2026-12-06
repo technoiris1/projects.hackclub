@@ -162,7 +162,7 @@ function Cover({ src, title }: { src: string | null; title: string }) {
   return (
     <div className="card-cover">
       {/* eslint-disable-next-line @next/next/no-img-element -- covers are already resized by the server */}
-      <img ref={img} src={src} alt="" width={720} height={900} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+      <img ref={img} src={src} alt="" width={720} height={1280} loading="lazy" decoding="async" onError={() => setFailed(true)} />
     </div>
   );
 }
