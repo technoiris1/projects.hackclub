@@ -904,29 +904,24 @@ p {
   border-color: var(--ink);
 }
 
-/* The closing band: the pitch on the left, a spinning earth with Hack Club photos in orbit
-   on the right (components/cta-globe.tsx), on navy with a faint field of stars. */
+/* The closing band: the pitch on the left, a pile of Hack Club photos and stickers on the
+   right (components/cta-collage.tsx). A wavy edge separates it from the story above. */
 .cta {
   position: relative;
   overflow: hidden;
   color: #f1eee8;
-  background:
-    radial-gradient(38% 70% at 76% 50%, rgba(229, 83, 79, 0.32), transparent 72%),
-    radial-gradient(30% 60% at 8% 100%, rgba(92, 127, 90, 0.3), transparent 72%),
-    #19162b;
+  background: #19162b;
+  padding-top: 18px;
 }
-/* stars: two offset grids of tiny dots */
 .cta::before {
   content: "";
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.5;
-  background:
-    radial-gradient(circle, rgba(241, 238, 232, 0.55) 0.8px, transparent 1.3px) 0 0 / 97px 89px,
-    radial-gradient(circle, rgba(241, 238, 232, 0.35) 0.6px, transparent 1.1px) 41px 57px / 61px 73px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  inset: 0 0 auto;
+  height: 18px;
+  background: var(--paper);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18'%3E%3Cpath d='M0 0h40v8c-10 0-10 10-20 10S10 8 0 8z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--wave) 0 0 / 40px 18px repeat-x;
+  mask: var(--wave) 0 0 / 40px 18px repeat-x;
 }
 .cta-inner {
   position: relative;
@@ -1028,120 +1023,51 @@ p {
   box-shadow: 0 1px 0 #a8322f;
 }
 
-/* The earth and its ring of photos. --g globe size, --r orbit radius, --p photo size. */
-.cta-visual {
-  --g: 150px;
-  --r: 112px;
-  --p: 58px;
+/* The collage. Photos get rounded corners and a soft shadow; stickers a drop shadow that
+   follows their cut-out shape. Hover lifts an item a little; dragging lifts it more. */
+.collage {
   position: relative;
-  width: calc(var(--r) * 2 + var(--p) * 1.2);
-  height: calc(var(--r) * 2 + var(--p) * 1.2);
-  flex: none;
+  width: min(100%, 520px);
+  aspect-ratio: 1 / 0.92;
+  touch-action: none;
+  user-select: none;
 }
 @media (min-width: 860px) {
-  .cta-visual {
-    --g: 230px;
-    --r: 168px;
-    --p: 88px;
+  .collage {
+    width: 460px;
   }
 }
-/* the orbit path */
-.cta-visual::before {
-  content: "";
+.collage-item {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  margin: calc(var(--r) * -1);
-  border-radius: 50%;
-  border: 1px dashed rgba(241, 238, 232, 0.22);
+  transform: translate(-50%, -50%) rotate(var(--r));
+  cursor: grab;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.3), filter 0.25s;
 }
-.globe {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--g);
-  height: var(--g);
-  margin: calc(var(--g) / -2);
-  border-radius: 50%;
-  overflow: hidden;
-  background: radial-gradient(circle at 38% 32%, #3b3566, #221d3d 62%, #17142a);
-  box-shadow:
-    0 0 0 1px rgba(241, 238, 232, 0.16),
-    0 0 70px rgba(229, 83, 79, 0.35);
-}
-.globe-land {
-  position: absolute;
-  inset: 0;
-  background: #e5534f;
-  -webkit-mask: url("/cta/earth.svg") 0 50% / auto 100% repeat-x;
-  mask: url("/cta/earth.svg") 0 50% / auto 100% repeat-x;
-  animation: earth-spin 36s linear infinite;
-}
-@keyframes earth-spin {
-  to {
-    -webkit-mask-position: calc(var(--g) * -2) 50%;
-    mask-position: calc(var(--g) * -2) 50%;
-  }
-}
-/* light from the top left, shadow on the far side, so the flat map reads as a sphere */
-.globe::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.28), transparent 38%),
-    radial-gradient(circle at 50% 50%, transparent 52%, rgba(10, 8, 22, 0.65) 100%);
-  box-shadow: inset -18px -22px 40px rgba(10, 8, 22, 0.55);
-}
-
-.orbit {
-  position: absolute;
-  inset: 0;
-  animation: orbit 70s linear infinite;
-}
-.orbit-item {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--p);
-  height: var(--p);
-  margin: calc(var(--p) / -2);
-  transform: rotate(calc(var(--i) * 60deg)) translateY(calc(var(--r) * -1)) rotate(calc(var(--i) * -60deg));
-}
-.orbit-photo {
-  width: 100%;
-  height: 100%;
-  animation: orbit 70s linear infinite reverse; /* stays upright while the ring turns */
-}
-.orbit-photo img {
+.collage-item img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid #f1eee8;
-  box-shadow: 0 10px 24px rgba(8, 6, 20, 0.5);
-  transform: scale(var(--size));
-  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  height: auto;
+  pointer-events: none;
 }
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
-  }
+.collage-item:not(.is-sticker) img {
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(6, 4, 16, 0.55);
 }
-.cta-visual:hover .orbit,
-.cta-visual:hover .orbit-photo {
-  animation-play-state: paused;
+.collage-item.is-sticker {
+  filter: drop-shadow(0 6px 10px rgba(6, 4, 16, 0.5));
 }
-.orbit-item:hover {
-  z-index: 2;
+.collage-item:hover {
+  transform: translate(-50%, -50%) rotate(calc(var(--r) * 0.4)) scale(1.05);
 }
-.orbit-item:hover img {
-  transform: scale(calc(var(--size) * 1.7));
+.collage-item.is-held {
+  cursor: grabbing;
+  transition: filter 0.25s;
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.08);
 }
+.collage-item.is-held img {
+  box-shadow: 0 22px 40px rgba(6, 4, 16, 0.6);
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   *,

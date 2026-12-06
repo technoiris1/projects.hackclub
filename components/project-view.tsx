@@ -3,7 +3,7 @@ import { getCta } from "@/lib/ctas";
 import { compactNumber, relativeTime, type RepoInfo } from "@/lib/github";
 import { parseReel, parseRepo } from "@/lib/schema";
 import { isCategory } from "@/lib/search";
-import { CtaGlobe } from "./cta-globe";
+import { CtaCollage } from "./cta-collage";
 import { SiteHeader } from "./site-header";
 
 export type ViewProject = {
@@ -147,7 +147,7 @@ export function ProjectView({ project: p, repoInfo }: { project: ViewProject; re
               {cta.button}
             </a>
           </div>
-          <CtaGlobe />
+          <CtaCollage />
         </div>
       </section>
     </>
