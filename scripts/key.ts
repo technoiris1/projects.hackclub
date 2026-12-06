@@ -2,7 +2,7 @@
 //   npm run key -- create <name> <scopes...>   prints the key once
 //   npm run key -- revoke <name>
 //   npm run key -- list
-// Inside the container: node scripts/key.js create <name> <scopes...>
+// On the server (after a build): node scripts/key.js create <name> <scopes...>
 import "./env";
 import { closeDb } from "@/lib/db";
 import { ApiError } from "@/lib/errors";

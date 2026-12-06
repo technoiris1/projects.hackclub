@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build && npm run build:scripts",
     "build:scripts": "node scripts/build.mjs",
-    "start": "next start",
+    "start": "node scripts/migrate.js && next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
@@ -43,5 +43,8 @@
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

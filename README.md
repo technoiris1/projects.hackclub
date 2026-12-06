@@ -8,7 +8,7 @@ This repo holds only the platform. The pages themselves live in Postgres and are
 (see [CLAUDE.md](CLAUDE.md) for the API and the writing rules). Adding a project never needs a commit, a build or a
 deploy.
 
-Built with Next.js (App Router), Drizzle ORM and Postgres. It runs as one container.
+Built with Next.js (App Router), Drizzle ORM and Postgres. It runs as one Next.js server.
 
 ## Environment variables
 
@@ -30,8 +30,7 @@ npm run seed                 # the four seed projects
 npm run dev                  # http://localhost:3000
 ```
 
-`docker compose up --build` runs the whole thing (the app image plus Postgres) the way production does, on
-http://localhost:3000. To make a key there: `docker compose exec app node scripts/key.js create local-admin admin write publish`.
+To run it the way production does: `npm run build && npm start` (migrates, then serves on port 3000).
 
 The Postgres password in `docker-compose.yml` is a throwaway for your own machine. Never put real credentials in
 this repo; it is public.
@@ -53,19 +52,21 @@ then the site falls back to the system font.
 
 ## Deploying on Orchard
 
-1. Create an app and connect this repo. Build with the `Dockerfile` in the repo root.
+Orchard builds and runs this as a normal Next.js app. No Dockerfile is needed.
+
+1. Create an app and connect this repo. Build command `npm run build`, start command `npm start`, Node 22 or newer.
 2. Add a managed Postgres database and attach it to the app as `DATABASE_URL`.
 3. Set `SITE_URL` and `GITHUB_TOKEN`.
-4. Port `3000`. Health check path `/api/health` (it checks the database).
-5. Run exactly **one replica**. The page cache lives inside the container, so a second replica would keep
+4. Port `3000` (the server listens on `PORT`). Health check path `/api/health` (it checks the database).
+5. Run exactly **one replica**. The page cache lives on the server's own disk, so a second replica would keep
    showing old pages after an edit.
 
-The container applies database migrations every time it starts, before the server starts. This is safe to repeat.
-It runs as a non-root user.
+`npm start` applies database migrations before the server starts, on every start. This is safe to repeat. The
+build needs no database and no secrets.
 
 ### First run
 
-Open a shell in the running container and create the first admin key, then seed:
+Open a shell on the running app and create the first admin key, then seed:
 
 ```sh
 node scripts/key.js create owner admin write publish
@@ -88,7 +89,7 @@ one.
 Scopes are separate: an `admin` key that should also create projects needs `write` too. Give the reel agent a key
 with `write` (you review at `/admin`) or `write publish` (live at once).
 
-Manage keys from the container shell (`node scripts/key.js create|revoke|list`), locally with `npm run key --`, or
+Manage keys from the app's shell on Orchard (`node scripts/key.js create|revoke|list`), locally with `npm run key --`, or
 at `/admin`. Each key can make 30 writes an hour.
 
 ## /admin
@@ -108,5 +109,5 @@ curl -sS "$SITE_URL/api/export" -H "Authorization: Bearer $ADMIN_KEY" -o "projec
 
 Keep the file somewhere private. It contains hidden and pending projects. It does not contain API keys.
 
-If you ever restore the database from a backup, clear the page cache afterwards by restarting the container or
+If you ever restore the database from a backup, clear the page cache afterwards by restarting the app or
 with `curl -X POST "$SITE_URL/api/revalidate" -H "Authorization: Bearer $ADMIN_KEY"`.

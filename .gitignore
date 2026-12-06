@@ -1,6 +1,7 @@
 node_modules/
 .next/
-.build/
+# bundled CLI scripts (built by npm run build)
+scripts/*.js
 out/
 coverage/
 *.tsbuildinfo

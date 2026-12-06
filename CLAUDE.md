@@ -144,7 +144,7 @@ Every page is read by a curious 14-year-old who just watched the reel and doesn'
 - Field rules live in one place, `lib/schema.ts`. All writes go through `lib/projects.ts`; reads through
   `lib/data.ts`. Route handlers only do auth, rate limit and cache revalidation.
 - A schema change means editing `lib/db/schema.ts`, then `npm run db:generate`, and committing the new file in
-  `drizzle/`. Migrations run on every container start, so they must be safe to apply to live data.
+  `drizzle/`. Migrations run on every start (`npm start`), so they must be safe to apply to live data.
 - To add a call-to-action block, add an entry to `lib/ctas.ts`. Nothing else.
 - This is a public repo. Never commit keys, tokens, `.env`, exports or database dumps. Never log API keys or
   Authorization headers.
