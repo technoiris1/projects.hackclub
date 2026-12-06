@@ -65,7 +65,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
           </h1>
           <p className="lede">
             Every project from the{" "}
-            <a href={INSTAGRAM_URL} rel="noopener">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener">
               {SITE_NAME}
             </a>{" "}
             reels, with the full story behind each one.
@@ -81,7 +81,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
             <h2>The first projects are on their way.</h2>
             <p>
               Each reel gets a page here with the full story. Until then, the reels are on{" "}
-              <a href={INSTAGRAM_URL} rel="noopener">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener">
                 Instagram
               </a>
               .

@@ -12,7 +12,7 @@ export function SiteHeader() {
         <span>{SITE_NAME}</span>
       </Link>
       <div className="header-actions">
-        <a href={INSTAGRAM_URL} className="header-link" rel="noopener">
+        <a href={INSTAGRAM_URL} className="header-link" target="_blank" rel="noopener">
           Instagram
         </a>
         <ThemeToggle />

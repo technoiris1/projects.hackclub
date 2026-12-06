@@ -24,6 +24,12 @@ function readingMinutes(html: string): number {
   return Math.max(1, Math.round(words / 250));
 }
 
+// Links in the story that leave the site open in a new tab. The HTML is already sanitised,
+// so every link is written as <a href="...">.
+function externalLinksInNewTab(html: string): string {
+  return html.replace(/<a href="(https?:\/\/[^"]*)"/g, '<a href="$1" target="_blank" rel="noopener"');
+}
+
 function RepoBar({ repoUrl, info }: { repoUrl: string; info: RepoInfo | null }) {
   const repo = parseRepo(repoUrl);
   const name = repo ? `${repo.owner}/${repo.repo}` : repoUrl.replace("https://github.com/", "");
@@ -38,7 +44,7 @@ function RepoBar({ repoUrl, info }: { repoUrl: string; info: RepoInfo | null }) 
   return (
     <div className="repo-bar">
       <div className="repo-bar-inner">
-        <a href={repoUrl} className="repo-name" rel="noopener">
+        <a href={repoUrl} className="repo-name" target="_blank" rel="noopener">
           {name}
         </a>
         {info?.description && <span className="repo-desc">{info.description}</span>}
@@ -67,7 +73,7 @@ export function ProjectView({ project: p, repoInfo }: { project: ViewProject; re
           <p className="project-summary">{p.summary}</p>
           <p className="byline">
             Built by{" "}
-            <a href={`https://github.com/${p.maker}`} rel="noopener">
+            <a href={`https://github.com/${p.maker}`} target="_blank" rel="noopener">
               @{p.maker}
             </a>
             {p.program ? ` for ${p.program}` : ""}
@@ -77,16 +83,16 @@ export function ProjectView({ project: p, repoInfo }: { project: ViewProject; re
             {readingMinutes(p.body_html)} min read
           </p>
           <div className="pills">
-            <a className="pill pill-primary" href={p.repo_url} rel="noopener">
+            <a className="pill pill-primary" href={p.repo_url} target="_blank" rel="noopener">
               Code on GitHub
             </a>
             {p.link_url && (
-              <a className="pill" href={p.link_url} rel="noopener">
+              <a className="pill" href={p.link_url} target="_blank" rel="noopener">
                 Try it
               </a>
             )}
             {p.reels.map((url, i) => (
-              <a key={url} className="pill" href={url} rel="noopener">
+              <a key={url} className="pill" href={url} target="_blank" rel="noopener">
                 {p.reels.length === 1 ? "Watch the reel" : `Reel ${i + 1}`}
               </a>
             ))}
@@ -106,7 +112,7 @@ export function ProjectView({ project: p, repoInfo }: { project: ViewProject; re
           </aside>
         )}
         <div className="project-body">
-          <article className="prose" dangerouslySetInnerHTML={{ __html: p.body_html }} />
+          <article className="prose" dangerouslySetInnerHTML={{ __html: externalLinksInNewTab(p.body_html) }} />
           {p.tags.length > 0 && (
             <ul className="tag-links">
               {p.tags.map((t) => (
@@ -122,7 +128,7 @@ export function ProjectView({ project: p, repoInfo }: { project: ViewProject; re
         <div className="cta-inner">
           <h2>{cta.title}</h2>
           <p>{cta.body}</p>
-          <a className="pill pill-white" href={cta.href} rel="noopener">
+          <a className="pill pill-white" href={cta.href} target="_blank" rel="noopener">
             {cta.button}
           </a>
         </div>

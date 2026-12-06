@@ -31,7 +31,7 @@ export function SiteFooter() {
             <ul className="address">
               {LINKS.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} rel="noopener">
+                  <a href={l.href} target="_blank" rel="noopener">
                     <span>{l.label}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
