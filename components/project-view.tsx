@@ -3,6 +3,7 @@ import { getCta } from "@/lib/ctas";
 import { compactNumber, relativeTime, type RepoInfo } from "@/lib/github";
 import { parseReel, parseRepo } from "@/lib/schema";
 import { isCategory } from "@/lib/search";
+import { CtaBoard } from "./cta-board";
 import { SiteHeader } from "./site-header";
 
 export type ViewProject = {
@@ -126,11 +127,18 @@ export function ProjectView({ project: p, repoInfo }: { project: ViewProject; re
       </main>
       <section className="cta">
         <div className="cta-inner">
-          <h2>{cta.title}</h2>
-          <p>{cta.body}</p>
-          <a className="pill pill-white" href={cta.href} target="_blank" rel="noopener">
-            {cta.button}
+          <a className="cta-flag" href="https://hackclub.com/" target="_blank" rel="noopener" aria-label="Hack Club">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small static svg */}
+            <img src="/cta/hack-club-flag.svg" alt="" width={280} height={158} />
           </a>
+          <div className="cta-text">
+            <h2>{cta.title}</h2>
+            <p>{cta.body}</p>
+            <a className="pill pill-red" href={cta.href} target="_blank" rel="noopener">
+              {cta.button}
+            </a>
+          </div>
+          <CtaBoard />
         </div>
       </section>
     </>
