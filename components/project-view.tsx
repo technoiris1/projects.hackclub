@@ -3,7 +3,7 @@ import { getCta } from "@/lib/ctas";
 import { compactNumber, relativeTime, type RepoInfo } from "@/lib/github";
 import { parseReel, parseRepo } from "@/lib/schema";
 import { isCategory } from "@/lib/search";
-import { CtaBoard } from "./cta-board";
+import { CtaPhotos } from "./cta-photos";
 import { SiteHeader } from "./site-header";
 
 export type ViewProject = {
@@ -126,11 +126,12 @@ export function ProjectView({ project: p, repoInfo }: { project: ViewProject; re
         </div>
       </main>
       <section className="cta">
+        <a className="cta-flag" href="https://hackclub.com/" target="_blank" rel="noopener" aria-label="Hack Club">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small static svg */}
+          <img src="/cta/hack-club-flag.svg" alt="" width={280} height={158} />
+        </a>
+        <CtaPhotos />
         <div className="cta-inner">
-          <a className="cta-flag" href="https://hackclub.com/" target="_blank" rel="noopener" aria-label="Hack Club">
-            {/* eslint-disable-next-line @next/next/no-img-element -- a small static svg */}
-            <img src="/cta/hack-club-flag.svg" alt="" width={280} height={158} />
-          </a>
           <div className="cta-text">
             <h2>{cta.title}</h2>
             <p>{cta.body}</p>
@@ -138,7 +139,6 @@ export function ProjectView({ project: p, repoInfo }: { project: ViewProject; re
               {cta.button}
             </a>
           </div>
-          <CtaBoard />
         </div>
       </section>
     </>
