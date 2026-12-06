@@ -5,6 +5,11 @@ const config = [
   { ignores: [".next/**", ".build/**", "node_modules/**", "next-env.d.ts", "drizzle/**"] },
   ...next,
   ...nextTs,
+  {
+    rules: {
+      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
+    },
+  },
 ];
 
 export default config;

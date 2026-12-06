@@ -53,7 +53,6 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
     if (w.all.has(current)) return;
     w.latest = current;
     w.all.clear();
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from the URL, an external store
     setQ(urlQ);
     setTag(urlTag);
   }, [urlQ, urlTag]);
