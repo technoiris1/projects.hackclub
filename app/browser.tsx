@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { matchesSearch, searchWords, tagsInUse, type Card } from "@/lib/search";
+import { cardCategory, categoriesInUse, matchesSearch, normalizeFilters, searchWords, type Card } from "@/lib/search";
 
 type Props = { cards: Card[]; initialQ: string; initialTag: string; initialMatches: string[] | null };
 
@@ -53,8 +53,9 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
     if (w.all.has(current)) return;
     w.latest = current;
     w.all.clear();
-    setQ(urlQ);
-    setTag(urlTag);
+    const next = normalizeFilters(urlQ, urlTag);
+    setQ(next.q);
+    setTag(next.tag);
   }, [urlQ, urlTag]);
 
   const update = (nextQ: string, nextTag: string) => {
@@ -66,7 +67,7 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
     window.history.replaceState(null, "", qs ? `/?${qs}` : "/");
   };
 
-  const tags = useMemo(() => tagsInUse(cards), [cards]);
+  const tags = useMemo(() => categoriesInUse(cards), [cards]);
   const visible = useMemo(() => {
     const words = searchWords(q);
     const serverAnswer = !bodies && initialMatches && q === initialQ ? new Set(initialMatches) : null;
@@ -93,7 +94,7 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
         />
       </div>
       {tags.length > 0 && (
-        <div className="chips" role="group" aria-label="Filter by tag">
+        <div className="chips" role="group" aria-label="Filter by category">
           <button type="button" className="chip" aria-pressed={!tag} onClick={() => update(q, "")}>
             All
           </button>
@@ -107,7 +108,7 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
       {visible.length === 0 ? (
         <div className="empty">
           <h2>Nothing matches that yet.</h2>
-          <p>Try fewer words or a different tag.</p>
+          <p>Try fewer words or a different category.</p>
           <button type="button" className="pill" onClick={() => update("", "")}>
             Show all projects
           </button>
@@ -132,7 +133,7 @@ export function Browser({ cards, initialQ, initialTag, initialMatches }: Props) 
                   </div>
                 )}
                 <div className="card-text">
-                  {c.tags[0] && <span className="card-tag">{c.tags[0]}</span>}
+                  {cardCategory(c) && <span className="card-tag">{cardCategory(c)}</span>}
                   <h2>{c.title}</h2>
                   <p>{c.summary}</p>
                   <p className="card-meta">

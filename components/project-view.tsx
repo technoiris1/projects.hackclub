@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCta } from "@/lib/ctas";
 import { compactNumber, relativeTime, type RepoInfo } from "@/lib/github";
 import { parseReel, parseRepo } from "@/lib/schema";
+import { isCategory } from "@/lib/search";
 import { SiteHeader } from "./site-header";
 
 export type ViewProject = {
@@ -110,7 +111,7 @@ export function ProjectView({ project: p, repoInfo }: { project: ViewProject; re
             <ul className="tag-links">
               {p.tags.map((t) => (
                 <li key={t}>
-                  <Link href={`/?tag=${encodeURIComponent(t)}`}>#{t}</Link>
+                  <Link href={`/?${isCategory(t) ? "tag" : "q"}=${encodeURIComponent(t)}`}>#{t}</Link>
                 </li>
               ))}
             </ul>

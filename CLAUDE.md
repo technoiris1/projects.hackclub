@@ -48,7 +48,7 @@ live at once. Without it the project is `pending` until the owner publishes it a
 | `repo_url` | required. `https://github.com/<owner>/<repo>` |
 | `link_url` | optional. An https link to a demo, store page or download. |
 | `program` | optional. The Hack Club program, e.g. "Hack Club Blueprint". |
-| `tags` | optional. Up to 8, lowercase. |
+| `tags` | optional. Up to 8, lowercase. Include one category (`hardware`, `software`, `games`, `web`, `ai`, `robotics`, `art`, `music`): it is the filter and the label on the card. The other tags are hidden search words, so add what people would type (`apple`, `esp32`). The category list is `CATEGORIES` in `lib/search.ts`. |
 | `reels` | optional. Instagram URLs (`/reel/`, `/reels/` or `/p/`). The first is embedded on the page. |
 | `body_md` | required. Markdown, up to 20,000 chars. Raw HTML and images are removed. |
 | `posted_at` | required. `YYYY-MM-DD`, the day the reel went out. |

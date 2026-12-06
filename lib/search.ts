@@ -22,8 +22,27 @@ export function matchesSearch(card: Card, bodyText: string | undefined, words: s
   return words.every((w) => haystack.includes(w));
 }
 
-export function tagsInUse(cards: Card[]): string[] {
-  const counts = new Map<string, number>();
-  for (const c of cards) for (const t of c.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
-  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t]) => t);
+// The broad categories, shown as filters on the home page and as the label on each card.
+// Every other tag is a hidden search word: it is never shown as a filter, but typing it
+// in the search finds the project. To add a category, add it here. Nothing else.
+export const CATEGORIES = ["hardware", "software", "games", "web", "ai", "robotics", "art", "music"];
+
+export function isCategory(tag: string): boolean {
+  return CATEGORIES.includes(tag);
+}
+
+export function cardCategory(card: Card): string | null {
+  return card.tags.find(isCategory) ?? null;
+}
+
+// The categories that at least one project uses, in the order of CATEGORIES.
+export function categoriesInUse(cards: Card[]): string[] {
+  const used = new Set(cards.flatMap((c) => c.tags));
+  return CATEGORIES.filter((c) => used.has(c));
+}
+
+// A link to a tag that is not a category (for example an old /?tag=apple) becomes a search for that word.
+export function normalizeFilters(q: string, tag: string): { q: string; tag: string } {
+  if (!tag || isCategory(tag)) return { q, tag };
+  return { q: q || tag, tag: "" };
 }

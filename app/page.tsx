@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import stamp from "@/public/stamp.png";
 import { getPublishedProjects, getSearchIndex } from "@/lib/data";
-import { matchesSearch, searchWords, type Card } from "@/lib/search";
+import { matchesSearch, normalizeFilters, searchWords, type Card } from "@/lib/search";
 import { coverPath, INSTAGRAM_URL, SITE_NAME, siteUrl } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Browser } from "./browser";
@@ -26,8 +26,7 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 
 export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
-  const q = first(sp.q).slice(0, 200);
-  const tag = first(sp.tag).slice(0, 40);
+  const { q, tag } = normalizeFilters(first(sp.q).slice(0, 200), first(sp.tag).slice(0, 40));
 
   let cards: Card[] = [];
   let failed = false;
