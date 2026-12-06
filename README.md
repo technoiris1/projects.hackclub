@@ -1,0 +1,112 @@
+# projects.hackclub
+
+The website for the [projects.hackclub](https://www.instagram.com/projects.hackclub/) Instagram account, which
+posts short reels about projects built by teenagers in Hack Club. Every reel gets a page here with the longer story
+behind the project, and the reel links to that page.
+
+This repo holds only the platform. The pages themselves live in Postgres and are added and edited through an API
+(see [CLAUDE.md](CLAUDE.md) for the API and the writing rules). Adding a project never needs a commit, a build or a
+deploy.
+
+Built with Next.js (App Router), Drizzle ORM and Postgres. It runs as one container.
+
+## Environment variables
+
+| Name | What it is |
+| --- | --- |
+| `DATABASE_URL` | Postgres connection string. On Orchard, set from the managed database. |
+| `SITE_URL` | The public address, e.g. `https://projects.hackclub.com`. Used for page links and canonical URLs. |
+| `GITHUB_TOKEN` | A read-only GitHub token for the repo header on each page (stars, language and so on). A fine-grained token with no extra permissions is enough. Optional: without it the header shows just the repo link. |
+
+## Local development
+
+```sh
+cp .env.example .env
+docker compose up -d db      # Postgres on localhost:54329
+npm install
+npm run db:migrate
+npm run key -- create local-admin admin write publish   # prints the key once
+npm run seed                 # the four seed projects
+npm run dev                  # http://localhost:3000
+```
+
+`docker compose up --build` runs the whole thing (the app image plus Postgres) the way production does, on
+http://localhost:3000. To make a key there: `docker compose exec app node scripts/key.js create local-admin admin write publish`.
+
+The Postgres password in `docker-compose.yml` is a throwaway for your own machine. Never put real credentials in
+this repo; it is public.
+
+Commands:
+
+| Command | What it does |
+| --- | --- |
+| `npm run check` | type-check, lint, tests, build. Needs the compose Postgres running. |
+| `npm test` | tests only. They use their own `projects_test` database and never touch your data. |
+| `npm run db:migrate` | apply migrations from `drizzle/` |
+| `npm run db:generate` | create a migration after changing `lib/db/schema.ts` |
+| `npm run db:studio` | browse the database with Drizzle Studio |
+| `npm run seed` | insert the seed projects (skips ones that exist) |
+| `npm run key -- create <name> <scopes...>` / `revoke <name>` / `list` | manage API keys |
+
+The font is Phantom Sans. Put `PhantomSans-Regular.woff` and `PhantomSans-Bold.woff` in `public/fonts/`; until
+then the site falls back to the system font.
+
+## Deploying on Orchard
+
+1. Create an app and connect this repo. Build with the `Dockerfile` in the repo root.
+2. Add a managed Postgres database and attach it to the app as `DATABASE_URL`.
+3. Set `SITE_URL` and `GITHUB_TOKEN`.
+4. Port `3000`. Health check path `/api/health` (it checks the database).
+5. Run exactly **one replica**. The page cache lives inside the container, so a second replica would keep
+   showing old pages after an edit.
+
+The container applies database migrations every time it starts, before the server starts. This is safe to repeat.
+It runs as a non-root user.
+
+### First run
+
+Open a shell in the running container and create the first admin key, then seed:
+
+```sh
+node scripts/key.js create owner admin write publish
+node scripts/seed.js
+```
+
+The key is printed once. Keep it in a password manager. It is what you type into `/admin`.
+
+## Keys
+
+Keys look like `hcp_...`. Only a SHA-256 hash is stored, so a lost key can't be recovered: revoke it and make a new
+one.
+
+| Scope | Allows |
+| --- | --- |
+| `write` | create and edit projects. On its own, new projects are `pending` and only pending ones can be edited. |
+| `publish` | writes go live at once |
+| `admin` | publish pending projects, hide, restore, manage keys, export |
+
+Scopes are separate: an `admin` key that should also create projects needs `write` too. Give the reel agent a key
+with `write` (you review at `/admin`) or `write publish` (live at once).
+
+Manage keys from the container shell (`node scripts/key.js create|revoke|list`), locally with `npm run key --`, or
+at `/admin`. Each key can make 30 writes an hour.
+
+## /admin
+
+`/admin` asks for an admin key and keeps it only in that browser tab. It shows the pending queue (preview and
+publish), every project (hide, and restore from any revision) and the API keys. It uses the same API as everyone
+else.
+
+## Backups and export
+
+Day to day, rely on Orchard's managed Postgres backups. For an off-site copy, download everything as one JSON file
+(every project, every revision, covers as base64):
+
+```sh
+curl -sS "$SITE_URL/api/export" -H "Authorization: Bearer $ADMIN_KEY" -o "projects-$(date +%F).json"
+```
+
+Keep the file somewhere private. It contains hidden and pending projects. It does not contain API keys.
+
+If you ever restore the database from a backup, clear the page cache afterwards by restarting the container or
+with `curl -X POST "$SITE_URL/api/revalidate" -H "Authorization: Bearer $ADMIN_KEY"`.
